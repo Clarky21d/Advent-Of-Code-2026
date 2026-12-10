@@ -6,7 +6,9 @@ with open(file_path) as f:
     program = f.read().strip()
 
 colors = "roygbv"
-pos = 0        
+
+# ---------- Part 1 ----------
+pos = 0
 total = 0
 
 for ch in program:
@@ -17,4 +19,23 @@ for ch in program:
     total += dist
     pos = target
 
-print(total)
+print("Part 1:", total)
+
+# ---------- Part 2 ----------
+counts = [0] * 6
+for ch in program:                      
+    counts[colors.index(ch)] += 1
+
+pos = 0                                 
+total = 0                              
+
+for _ in range(len(program)):
+    for d in range(6, 0, -1):           
+        target = (pos + d) % 6
+        if counts[target] > 0:
+            counts[target] -= 1
+            total += d
+            pos = target
+            break
+
+print("Part 2:", total)
